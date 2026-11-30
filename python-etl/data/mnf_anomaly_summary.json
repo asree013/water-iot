@@ -1,0 +1,523 @@
+{
+  "total_zones_monitored": 7,
+  "active_alerts_count": 3,
+  "burst_count": 1,
+  "leak_count": 1,
+  "suspected_count": 1,
+  "normal_count": 4,
+  "total_estimated_loss_rate_m3_h": 45.1,
+  "total_estimated_loss_m3_day": 1081.7,
+  "generated_at": "2026-11-25T07:41:54.234893+00:00",
+  "alerts": [
+    {
+      "alert_id": "MNF-ALT-DMASK02-20261125",
+      "dma_code": "DMA-SK-02",
+      "dma_name": "โซนหาดใหญ่-คอหงส์",
+      "status": "CONFIRMED_LEAK",
+      "severity": "HIGH",
+      "alert_type": "BACKGROUND_LEAK",
+      "deviation_percent": 40.5,
+      "estimated_leakage_m3_h": 15.4,
+      "pressure_drop_bar": 0.25,
+      "recommended_action": "ยืนยันน้ำรั่วใต้ดิน: ค่า MNF เพิ่มขึ้นต่อเนื่อง +40.5% น้ำสูญเสีย ~15.4 ลบ.ม./ชม. มอบหมายทีมช่างใช้เครื่องฟังเสียง (Acoustic Leak Detector) ตรวจหาตำแหน่ง",
+      "created_at": "2026-11-25T07:41:54.234644+00:00"
+    },
+    {
+      "alert_id": "MNF-ALT-DMAKN01-20261125",
+      "dma_code": "DMA-KN-01",
+      "dma_name": "โซนสะพานข้ามแม่น้ำแคว กาญจนบุรี",
+      "status": "BURST_ALARM",
+      "severity": "CRITICAL",
+      "alert_type": "SUDDEN_BURST",
+      "deviation_percent": 95.0,
+      "estimated_leakage_m3_h": 28.12,
+      "pressure_drop_bar": 0.75,
+      "recommended_action": "วิกฤตท่อประธานแตก: อัตราการไหลกลางคืนพุ่งสูง +95.0% และแรงดันตก 0.75 bar ส่งทีมตรวจสอบวาล์วหลักและจุดแตกฉุกเฉินทันที",
+      "created_at": "2026-11-25T07:41:54.234746+00:00"
+    },
+    {
+      "alert_id": "MNF-ALT-DMABKK01-20261125",
+      "dma_code": "DMA-BKK-01",
+      "dma_name": "โซนดินแดง กทม",
+      "status": "SUSPECTED_LEAK",
+      "severity": "MEDIUM",
+      "alert_type": "SUSPECTED_LEAK",
+      "deviation_percent": 19.7,
+      "estimated_leakage_m3_h": 1.55,
+      "pressure_drop_bar": 0.08,
+      "recommended_action": "เฝ้าระวัง: ค่า MNF สูงกว่าเกณฑ์ +19.7% ติดตามแนวโน้มการไหลในคืนถัดไป",
+      "created_at": "2026-11-25T07:41:54.234793+00:00"
+    }
+  ],
+  "zones": {
+    "DMA-SK-01": {
+      "dma_code": "DMA-SK-01",
+      "dma_name": "โซนเทศบาลนครสงขลา",
+      "customer_count": 12500,
+      "record_date": "2026-11-25",
+      "measured_mnf_m3_h": 39.2,
+      "baseline_mnf_m3_h": 38.0,
+      "legitimate_night_consumption": 15.0,
+      "estimated_leakage_m3_h": 0.0,
+      "estimated_leakage_m3_day": 0.0,
+      "night_pressure_bar": 2.18,
+      "target_pressure_bar": 2.2,
+      "pressure_drop_bar": 0.02,
+      "deviation_percent": 3.2,
+      "anomaly_score": 0.12,
+      "status": "NORMAL",
+      "severity": "LOW",
+      "alert_type": "NORMAL",
+      "alert_id": "MNF-ALT-DMASK01-20261125",
+      "recommended_action": "สถานะปกติ: อัตราการไหลช่วงกลางคืนอยู่ในเกณฑ์ Baseline ไม่มีสัญญาณการรั่วไหลผิดปกติ",
+      "is_active_alert": false,
+      "history_7d": [
+        {
+          "date": "2026-11-19",
+          "measured_mnf": 38.0,
+          "baseline_mnf": 38.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-20",
+          "measured_mnf": 39.2,
+          "baseline_mnf": 38.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-21",
+          "measured_mnf": 38.2,
+          "baseline_mnf": 38.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-22",
+          "measured_mnf": 36.8,
+          "baseline_mnf": 38.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-23",
+          "measured_mnf": 37.7,
+          "baseline_mnf": 38.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-24",
+          "measured_mnf": 39.1,
+          "baseline_mnf": 38.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-25",
+          "measured_mnf": 39.2,
+          "baseline_mnf": 38.0,
+          "night_pressure": 2.18
+        }
+      ],
+      "analyzed_at": "2026-11-25T07:41:54.234361+00:00"
+    },
+    "DMA-SK-02": {
+      "dma_code": "DMA-SK-02",
+      "dma_name": "โซนหาดใหญ่-คอหงส์",
+      "customer_count": 28000,
+      "record_date": "2026-11-25",
+      "measured_mnf_m3_h": 81.5,
+      "baseline_mnf_m3_h": 58.0,
+      "legitimate_night_consumption": 33.6,
+      "estimated_leakage_m3_h": 15.4,
+      "estimated_leakage_m3_day": 369.6,
+      "night_pressure_bar": 2.25,
+      "target_pressure_bar": 2.5,
+      "pressure_drop_bar": 0.25,
+      "deviation_percent": 40.5,
+      "anomaly_score": 0.85,
+      "status": "CONFIRMED_LEAK",
+      "severity": "HIGH",
+      "alert_type": "BACKGROUND_LEAK",
+      "alert_id": "MNF-ALT-DMASK02-20261125",
+      "recommended_action": "ยืนยันน้ำรั่วใต้ดิน: ค่า MNF เพิ่มขึ้นต่อเนื่อง +40.5% น้ำสูญเสีย ~15.4 ลบ.ม./ชม. มอบหมายทีมช่างใช้เครื่องฟังเสียง (Acoustic Leak Detector) ตรวจหาตำแหน่ง",
+      "is_active_alert": true,
+      "history_7d": [
+        {
+          "date": "2026-11-19",
+          "measured_mnf": 58.0,
+          "baseline_mnf": 58.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-20",
+          "measured_mnf": 62.7,
+          "baseline_mnf": 58.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-21",
+          "measured_mnf": 65.2,
+          "baseline_mnf": 58.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-22",
+          "measured_mnf": 67.3,
+          "baseline_mnf": 58.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-23",
+          "measured_mnf": 71.7,
+          "baseline_mnf": 58.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-24",
+          "measured_mnf": 76.6,
+          "baseline_mnf": 58.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-25",
+          "measured_mnf": 81.5,
+          "baseline_mnf": 58.0,
+          "night_pressure": 2.25
+        }
+      ],
+      "analyzed_at": "2026-11-25T07:41:54.234644+00:00"
+    },
+    "DMA-PB-01": {
+      "dma_code": "DMA-PB-01",
+      "dma_name": "โซนเทศบาลเมืองเพชรบุรี",
+      "customer_count": 14200,
+      "record_date": "2026-11-25",
+      "measured_mnf_m3_h": 29.1,
+      "baseline_mnf_m3_h": 28.0,
+      "legitimate_night_consumption": 17.04,
+      "estimated_leakage_m3_h": 0.0,
+      "estimated_leakage_m3_day": 0.0,
+      "night_pressure_bar": 1.98,
+      "target_pressure_bar": 2.0,
+      "pressure_drop_bar": 0.02,
+      "deviation_percent": 3.9,
+      "anomaly_score": 0.12,
+      "status": "NORMAL",
+      "severity": "LOW",
+      "alert_type": "NORMAL",
+      "alert_id": "MNF-ALT-DMAPB01-20261125",
+      "recommended_action": "สถานะปกติ: อัตราการไหลช่วงกลางคืนอยู่ในเกณฑ์ Baseline ไม่มีสัญญาณการรั่วไหลผิดปกติ",
+      "is_active_alert": false,
+      "history_7d": [
+        {
+          "date": "2026-11-19",
+          "measured_mnf": 28.0,
+          "baseline_mnf": 28.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-20",
+          "measured_mnf": 29.2,
+          "baseline_mnf": 28.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-21",
+          "measured_mnf": 28.2,
+          "baseline_mnf": 28.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-22",
+          "measured_mnf": 26.8,
+          "baseline_mnf": 28.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-23",
+          "measured_mnf": 27.7,
+          "baseline_mnf": 28.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-24",
+          "measured_mnf": 29.1,
+          "baseline_mnf": 28.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-25",
+          "measured_mnf": 29.1,
+          "baseline_mnf": 28.0,
+          "night_pressure": 1.98
+        }
+      ],
+      "analyzed_at": "2026-11-25T07:41:54.234700+00:00"
+    },
+    "DMA-KN-01": {
+      "dma_code": "DMA-KN-01",
+      "dma_name": "โซนสะพานข้ามแม่น้ำแคว กาญจนบุรี",
+      "customer_count": 11800,
+      "record_date": "2026-11-25",
+      "measured_mnf_m3_h": 62.4,
+      "baseline_mnf_m3_h": 32.0,
+      "legitimate_night_consumption": 14.16,
+      "estimated_leakage_m3_h": 28.12,
+      "estimated_leakage_m3_day": 674.9,
+      "night_pressure_bar": 1.45,
+      "target_pressure_bar": 2.2,
+      "pressure_drop_bar": 0.75,
+      "deviation_percent": 95.0,
+      "anomaly_score": 0.96,
+      "status": "BURST_ALARM",
+      "severity": "CRITICAL",
+      "alert_type": "SUDDEN_BURST",
+      "alert_id": "MNF-ALT-DMAKN01-20261125",
+      "recommended_action": "วิกฤตท่อประธานแตก: อัตราการไหลกลางคืนพุ่งสูง +95.0% และแรงดันตก 0.75 bar ส่งทีมตรวจสอบวาล์วหลักและจุดแตกฉุกเฉินทันที",
+      "is_active_alert": true,
+      "history_7d": [
+        {
+          "date": "2026-11-19",
+          "measured_mnf": 32.0,
+          "baseline_mnf": 32.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-20",
+          "measured_mnf": 33.2,
+          "baseline_mnf": 32.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-21",
+          "measured_mnf": 32.2,
+          "baseline_mnf": 32.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-22",
+          "measured_mnf": 30.8,
+          "baseline_mnf": 32.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-23",
+          "measured_mnf": 31.7,
+          "baseline_mnf": 32.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-24",
+          "measured_mnf": 33.0,
+          "baseline_mnf": 32.0,
+          "night_pressure": 2.2
+        },
+        {
+          "date": "2026-11-25",
+          "measured_mnf": 62.4,
+          "baseline_mnf": 32.0,
+          "night_pressure": 1.45
+        }
+      ],
+      "analyzed_at": "2026-11-25T07:41:54.234746+00:00"
+    },
+    "DMA-BKK-01": {
+      "dma_code": "DMA-BKK-01",
+      "dma_name": "โซนดินแดง กทม",
+      "customer_count": 35000,
+      "record_date": "2026-11-25",
+      "measured_mnf_m3_h": 77.8,
+      "baseline_mnf_m3_h": 65.0,
+      "legitimate_night_consumption": 42.0,
+      "estimated_leakage_m3_h": 1.55,
+      "estimated_leakage_m3_day": 37.2,
+      "night_pressure_bar": 2.32,
+      "target_pressure_bar": 2.4,
+      "pressure_drop_bar": 0.08,
+      "deviation_percent": 19.7,
+      "anomaly_score": 0.62,
+      "status": "SUSPECTED_LEAK",
+      "severity": "MEDIUM",
+      "alert_type": "SUSPECTED_LEAK",
+      "alert_id": "MNF-ALT-DMABKK01-20261125",
+      "recommended_action": "เฝ้าระวัง: ค่า MNF สูงกว่าเกณฑ์ +19.7% ติดตามแนวโน้มการไหลในคืนถัดไป",
+      "is_active_alert": true,
+      "history_7d": [
+        {
+          "date": "2026-11-19",
+          "measured_mnf": 65.0,
+          "baseline_mnf": 65.0,
+          "night_pressure": 2.4
+        },
+        {
+          "date": "2026-11-20",
+          "measured_mnf": 66.2,
+          "baseline_mnf": 65.0,
+          "night_pressure": 2.4
+        },
+        {
+          "date": "2026-11-21",
+          "measured_mnf": 65.2,
+          "baseline_mnf": 65.0,
+          "night_pressure": 2.4
+        },
+        {
+          "date": "2026-11-22",
+          "measured_mnf": 63.8,
+          "baseline_mnf": 65.0,
+          "night_pressure": 2.4
+        },
+        {
+          "date": "2026-11-23",
+          "measured_mnf": 64.7,
+          "baseline_mnf": 65.0,
+          "night_pressure": 2.4
+        },
+        {
+          "date": "2026-11-24",
+          "measured_mnf": 66.1,
+          "baseline_mnf": 65.0,
+          "night_pressure": 2.4
+        },
+        {
+          "date": "2026-11-25",
+          "measured_mnf": 77.8,
+          "baseline_mnf": 65.0,
+          "night_pressure": 2.32
+        }
+      ],
+      "analyzed_at": "2026-11-25T07:41:54.234793+00:00"
+    },
+    "DMA-01": {
+      "dma_code": "DMA-01",
+      "dma_name": "โซนสงขลาเขต 1 (ระบบเดิม)",
+      "customer_count": 15000,
+      "record_date": "2026-11-25",
+      "measured_mnf_m3_h": 43.5,
+      "baseline_mnf_m3_h": 42.0,
+      "legitimate_night_consumption": 18.0,
+      "estimated_leakage_m3_h": 0.0,
+      "estimated_leakage_m3_day": 0.0,
+      "night_pressure_bar": 2.02,
+      "target_pressure_bar": 2.0,
+      "pressure_drop_bar": -0.02,
+      "deviation_percent": 3.6,
+      "anomaly_score": 0.12,
+      "status": "NORMAL",
+      "severity": "LOW",
+      "alert_type": "NORMAL",
+      "alert_id": "MNF-ALT-DMA01-20261125",
+      "recommended_action": "สถานะปกติ: อัตราการไหลช่วงกลางคืนอยู่ในเกณฑ์ Baseline ไม่มีสัญญาณการรั่วไหลผิดปกติ",
+      "is_active_alert": false,
+      "history_7d": [
+        {
+          "date": "2026-11-19",
+          "measured_mnf": 42.0,
+          "baseline_mnf": 42.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-20",
+          "measured_mnf": 43.2,
+          "baseline_mnf": 42.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-21",
+          "measured_mnf": 42.2,
+          "baseline_mnf": 42.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-22",
+          "measured_mnf": 40.8,
+          "baseline_mnf": 42.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-23",
+          "measured_mnf": 41.7,
+          "baseline_mnf": 42.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-24",
+          "measured_mnf": 43.1,
+          "baseline_mnf": 42.0,
+          "night_pressure": 2.0
+        },
+        {
+          "date": "2026-11-25",
+          "measured_mnf": 43.5,
+          "baseline_mnf": 42.0,
+          "night_pressure": 2.02
+        }
+      ],
+      "analyzed_at": "2026-11-25T07:41:54.234835+00:00"
+    },
+    "DMA-03": {
+      "dma_code": "DMA-03",
+      "dma_name": "โซนนิคมอุตสาหกรรมภาคใต้",
+      "customer_count": 1850,
+      "record_date": "2026-11-25",
+      "measured_mnf_m3_h": 54.0,
+      "baseline_mnf_m3_h": 52.0,
+      "legitimate_night_consumption": 2.22,
+      "estimated_leakage_m3_h": 8.69,
+      "estimated_leakage_m3_day": 208.6,
+      "night_pressure_bar": 2.48,
+      "target_pressure_bar": 2.5,
+      "pressure_drop_bar": 0.02,
+      "deviation_percent": 3.8,
+      "anomaly_score": 0.12,
+      "status": "NORMAL",
+      "severity": "LOW",
+      "alert_type": "NORMAL",
+      "alert_id": "MNF-ALT-DMA03-20261125",
+      "recommended_action": "สถานะปกติ: อัตราการไหลช่วงกลางคืนอยู่ในเกณฑ์ Baseline ไม่มีสัญญาณการรั่วไหลผิดปกติ",
+      "is_active_alert": false,
+      "history_7d": [
+        {
+          "date": "2026-11-19",
+          "measured_mnf": 52.0,
+          "baseline_mnf": 52.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-20",
+          "measured_mnf": 53.2,
+          "baseline_mnf": 52.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-21",
+          "measured_mnf": 52.2,
+          "baseline_mnf": 52.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-22",
+          "measured_mnf": 50.8,
+          "baseline_mnf": 52.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-23",
+          "measured_mnf": 51.7,
+          "baseline_mnf": 52.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-24",
+          "measured_mnf": 53.1,
+          "baseline_mnf": 52.0,
+          "night_pressure": 2.5
+        },
+        {
+          "date": "2026-11-25",
+          "measured_mnf": 54.0,
+          "baseline_mnf": 52.0,
+          "night_pressure": 2.48
+        }
+      ],
+      "analyzed_at": "2026-11-25T07:41:54.234877+00:00"
+    }
+  }
+}

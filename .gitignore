@@ -14,9 +14,18 @@ api/dist/
 # Files Build
 *bin/*
 
+# Package Node Module
+*node_modules/
+*node_modules/*
+
 # Model Trained
 *models/*
 *model*
+
+# Python Cache
+*__pycache__
+*.pyc
+*.pyo
 
 
 # OS files

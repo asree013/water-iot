@@ -204,6 +204,16 @@ func GetMockPipeAssets() []entities.TPipeAssetReq {
 			Material: "HDPE", Diameter: 150.0, Length: 950.0, InstallationYear: 2021,
 			Latitude: 6.6382, Longitude: 100.4211, Status: "ACTIVE",
 		},
+		{
+			AssetID: "AST-SK-005", PipeID: "PIPE-SK-05", DMACode: "DMA-SK-01",
+			Material: "เหล็กเหนียว", Diameter: 350.0, Length: 2400.0, InstallationYear: 2019,
+			Latitude: 7.2150, Longitude: 100.5820, Status: "ACTIVE",
+		},
+		{
+			AssetID: "AST-SK-006", PipeID: "PIPE-SK-06", DMACode: "DMA-SK-01",
+			Material: "HDPE", Diameter: 200.0, Length: 1500.0, InstallationYear: 2022,
+			Latitude: 7.1750, Longitude: 100.6020, Status: "ACTIVE",
+		},
 
 		// เพชรบุรี
 		{
@@ -226,6 +236,16 @@ func GetMockPipeAssets() []entities.TPipeAssetReq {
 			Material: "PVC", Diameter: 100.0, Length: 600.0, InstallationYear: 2017,
 			Latitude: 12.9712, Longitude: 99.9189, Status: "ACTIVE",
 		},
+		{
+			AssetID: "AST-PB-005", PipeID: "PIPE-PB-05", DMACode: "DMA-PB-03",
+			Material: "HDPE", Diameter: 300.0, Length: 2800.0, InstallationYear: 2020,
+			Latitude: 12.9050, Longitude: 99.6450, Status: "ACTIVE",
+		},
+		{
+			AssetID: "AST-PB-006", PipeID: "PIPE-PB-06", DMACode: "DMA-PB-01",
+			Material: "HDPE", Diameter: 200.0, Length: 1200.0, InstallationYear: 2021,
+			Latitude: 13.1090, Longitude: 99.9370, Status: "ACTIVE",
+		},
 
 		// กาญจนบุรี
 		{
@@ -247,6 +267,16 @@ func GetMockPipeAssets() []entities.TPipeAssetReq {
 			AssetID: "AST-KN-004", PipeID: "PIPE-KN-04", DMACode: "DMA-KN-03",
 			Material: "HDPE", Diameter: 100.0, Length: 750.0, InstallationYear: 2019,
 			Latitude: 14.1200, Longitude: 99.1500, Status: "ACTIVE",
+		},
+		{
+			AssetID: "AST-KN-005", PipeID: "PIPE-KN-05", DMACode: "DMA-KN-03",
+			Material: "HDPE", Diameter: 300.0, Length: 3200.0, InstallationYear: 2018,
+			Latitude: 14.3980, Longitude: 99.1250, Status: "ACTIVE",
+		},
+		{
+			AssetID: "AST-KN-006", PipeID: "PIPE-KN-06", DMACode: "DMA-KN-01",
+			Material: "HDPE", Diameter: 200.0, Length: 1400.0, InstallationYear: 2021,
+			Latitude: 14.0150, Longitude: 99.5420, Status: "ACTIVE",
 		},
 
 		// กทม
@@ -274,6 +304,16 @@ func GetMockPipeAssets() []entities.TPipeAssetReq {
 			AssetID: "AST-BKK-005", PipeID: "PIPE-BKK-05", DMACode: "DMA-BKK-04",
 			Material: "เหล็กเหนียว", Diameter: 350.0, Length: 1900.0, InstallationYear: 2011,
 			Latitude: 13.7120, Longitude: 100.5850, Status: "ACTIVE",
+		},
+		{
+			AssetID: "AST-BKK-006", PipeID: "PIPE-BKK-06", DMACode: "DMA-BKK-01",
+			Material: "เหล็กเหนียว", Diameter: 600.0, Length: 3500.0, InstallationYear: 2023,
+			Latitude: 13.7450, Longitude: 100.5050, Status: "ACTIVE",
+		},
+		{
+			AssetID: "AST-BKK-007", PipeID: "PIPE-BKK-07", DMACode: "DMA-BKK-02",
+			Material: "HDPE", Diameter: 300.0, Length: 1600.0, InstallationYear: 2021,
+			Latitude: 13.8610, Longitude: 100.5950, Status: "ACTIVE",
 		},
 	}
 }
@@ -608,6 +648,11 @@ func SeedAll(db *gorm.DB) error {
 		log.Printf("[Seeder] Warning: could not seed pumps and health from JSON: %v", err)
 	}
 
+	// 6. Seed MNF Records & Anomaly Alerts (จากผลลัพธ์ ML MNF Anomaly Detection Pipeline)
+	if err := SeedMNFRecordsAndAlerts(db); err != nil {
+		log.Printf("[Seeder] Warning: could not seed MNF records and alerts from JSON: %v", err)
+	}
+
 	log.Println("[Seeder] Mock data seeding completed successfully!")
 	return nil
 }
@@ -800,5 +845,112 @@ func SeedDemandForecasts(db *gorm.DB) error {
 		}
 		log.Printf("[Seeder] Successfully seeded %d Demand Forecast records into database!", len(batch))
 	}
+	return nil
+}
+
+// SeedMNFRecordsAndAlerts โหลดผลการวิเคราะห์ Minimum Night Flow และแจ้งเตือนท่อแตก/รั่วจาก ML Pipeline ลง MySQL
+func SeedMNFRecordsAndAlerts(db *gorm.DB) error {
+	possiblePaths := []string{
+		"../python-etl/data/mnf_anomaly_summary.json",
+		"python-etl/data/mnf_anomaly_summary.json",
+		"./data/mnf_anomaly_summary.json",
+	}
+
+	var content []byte
+	var err error
+	for _, p := range possiblePaths {
+		content, err = os.ReadFile(p)
+		if err == nil {
+			break
+		}
+	}
+	if err != nil {
+		return err
+	}
+
+	type jsonMNFSummary struct {
+		Alerts []entities.TMNFAlert `json:"alerts"`
+		Zones  map[string]struct {
+			DMACode                    string  `json:"dma_code"`
+			DMAName                    string  `json:"dma_name"`
+			RecordDate                 string  `json:"record_date"`
+			MeasuredMNFM3H             float64 `json:"measured_mnf_m3_h"`
+			BaselineMNFM3H             float64 `json:"baseline_mnf_m3_h"`
+			LegitimateNightConsumption float64 `json:"legitimate_night_consumption"`
+			EstimatedLeakageM3H        float64 `json:"estimated_leakage_m3_h"`
+			EstimatedLeakageM3Day      float64 `json:"estimated_leakage_m3_day"`
+			NightPressureBar           float64 `json:"night_pressure_bar"`
+			TargetPressureBar          float64 `json:"target_pressure_bar"`
+			PressureDropBar            float64 `json:"pressure_drop_bar"`
+			DeviationPercent           float64 `json:"deviation_percent"`
+			AnomalyScore               float64 `json:"anomaly_score"`
+			Status                     string  `json:"status"`
+			Severity                   string  `json:"severity"`
+			AlertType                  string  `json:"alert_type"`
+			AlertID                    string  `json:"alert_id"`
+			RecommendedAction          string  `json:"recommended_action"`
+			IsActiveAlert              bool    `json:"is_active_alert"`
+		} `json:"zones"`
+	}
+
+	var parsed jsonMNFSummary
+	if err := json.Unmarshal(content, &parsed); err != nil {
+		return err
+	}
+
+	// 1. Seed Zone MNF Records
+	for _, z := range parsed.Zones {
+		var count int64
+		db.Model(&entities.TMNFRecord{}).Where("dma_code = ? AND record_date = ?", z.DMACode, z.RecordDate).Count(&count)
+		if count == 0 {
+			rec := entities.TMNFRecord{
+				DMACode:                    z.DMACode,
+				DMAName:                    z.DMAName,
+				RecordDate:                 z.RecordDate,
+				MeasuredMNFM3H:             z.MeasuredMNFM3H,
+				BaselineMNFM3H:             z.BaselineMNFM3H,
+				LegitimateNightConsumption: z.LegitimateNightConsumption,
+				EstimatedLeakageM3H:        z.EstimatedLeakageM3H,
+				EstimatedLeakageM3Day:      z.EstimatedLeakageM3Day,
+				NightPressureBar:           z.NightPressureBar,
+				TargetPressureBar:          z.TargetPressureBar,
+				PressureDropBar:            z.PressureDropBar,
+				DeviationPercent:           z.DeviationPercent,
+				AnomalyScore:               z.AnomalyScore,
+				Status:                     z.Status,
+				Severity:                   z.Severity,
+				AlertType:                  z.AlertType,
+				AlertID:                    z.AlertID,
+				RecommendedAction:          z.RecommendedAction,
+				IsActiveAlert:              z.IsActiveAlert,
+				CreatedAt:                  time.Now(),
+			}
+			_ = db.Create(&rec)
+		}
+	}
+
+	// 2. Seed Alerts
+	for _, a := range parsed.Alerts {
+		var count int64
+		db.Model(&entities.TMNFAlert{}).Where("alert_id = ?", a.AlertID).Count(&count)
+		if count == 0 {
+			alert := entities.TMNFAlert{
+				AlertID:             a.AlertID,
+				DMACode:             a.DMACode,
+				DMAName:             a.DMAName,
+				Status:              a.Status,
+				Severity:            a.Severity,
+				AlertType:           a.AlertType,
+				DeviationPercent:    a.DeviationPercent,
+				EstimatedLeakageM3H: a.EstimatedLeakageM3H,
+				PressureDropBar:     a.PressureDropBar,
+				RecommendedAction:   a.RecommendedAction,
+				CreatedAt:           time.Now(),
+			}
+			_ = db.Create(&alert)
+		}
+	}
+
+	log.Printf("[Seeder] Successfully seeded %d MNF Records and %d Active Alerts into database!", len(parsed.Zones), len(parsed.Alerts))
 	return nil
 }

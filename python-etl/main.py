@@ -1,86 +1,95 @@
 """
-main.py
-Water Demand Forecasting Pipeline (ML Tier 3 - TOR กปภ.)
-รันกระบวนการ Train โมเดลและสร้างผลการพยากรณ์ความต้องการใช้น้ำ (24 ชั่วโมง และ 7 วัน)
-พร้อมช่วงความเชื่อมั่น 80% (Confidence Interval 80%)
+main.py - Master ML & RAG Pipeline Orchestrator (ML Tier 3 + Tier 4 - TOR กปภ.)
+Orchestrates all Machine Learning and RAG modules:
+1. Demand Forecasting (24h / 7d)
+2. Pump Health Score & PTTF
+3. Minimum Night Flow (MNF) Leak & Burst Anomaly Detection
+4. RAG AI Copilot (LangChain + OpenAI + Domain SOPs)
+
+Usage:
+  python main.py                    # Runs ML pipelines (1-3)
+  python main.py --module all       # Runs all ML pipelines
+  python main.py --module demand    # Runs only demand forecasting
+  python main.py --module pump      # Runs only pump health assessment
+  python main.py --module mnf       # Runs only MNF leak/burst anomaly detection
+  python main.py --module rag       # Runs RAG knowledge indexing & verification
 """
 
-import os
-import json
-import pandas as pd
-from data_generator import generate_historical_demand_data
-from demand_forecaster import WaterDemandForecaster
+import sys
+import argparse
+from modules.demand_forecast.services.forecast_service import DemandForecastService
+from modules.pump_health.services.pump_service import PumpHealthService
+from modules.mnf_anomaly.services.mnf_service import MNFAnomalyService
+from modules.RAGs.services.rag_service import WaterRAGService
 
-ZONES = ["DMA-01", "DMA-02", "DMA-03", "DMA-SK-01", "DMA-PB-01", "DMA-KN-01", "DMA-BKK-01"]
+def run_demand_forecast():
+    service = DemandForecastService()
+    return service.run_pipeline()
 
-def run_demand_forecasting_pipeline():
-    base_dir = os.path.dirname(__file__)
-    data_dir = os.path.join(base_dir, "data")
-    model_dir = os.path.join(base_dir, "models")
-    os.makedirs(data_dir, exist_ok=True)
-    os.makedirs(model_dir, exist_ok=True)
+def run_pump_health():
+    service = PumpHealthService()
+    return service.run_assessment()
 
-    csv_path = os.path.join(data_dir, "water_demand_historical.csv")
-    if not os.path.exists(csv_path):
-        print("[Pipeline] Generating historical time-series dataset...")
-        df_raw = generate_historical_demand_data(days=180, output_path=csv_path)
+def run_mnf_anomaly():
+    service = MNFAnomalyService()
+    return service.run_detection()
+
+def run_rag_pipeline(query: str = None):
+    service = WaterRAGService()
+    service.initialize()
+    if query:
+        res = service.query(query)
+        print("\n" + "=" * 60)
+        print(f"คำถาม: {query}")
+        print("คำตอบ:")
+        print(res["answer"])
+        print("=" * 60)
     else:
-        print(f"[Pipeline] Loading historical dataset from: {csv_path}")
-        df_raw = pd.read_csv(csv_path)
+        # Run standard test query
+        res = service.query("ปั๊มน้ำตัวไหนมีความเสี่ยงชำรุดสูงสุดในปัจจุบัน และ PTTF เหลือเท่าไร?")
+        print("\n[RAG Verification Test Result]:")
+        print(res["answer"][:400] + "...")
+    return service
 
-    all_24h_forecasts = []
-    all_7d_forecasts = []
-    model_summaries = {}
+def main():
+    parser = argparse.ArgumentParser(description="Water IoT Machine Learning & RAG Pipeline Orchestrator")
+    parser.add_argument(
+        "--module",
+        choices=["all", "demand", "pump", "mnf", "rag"],
+        default="all",
+        help="Specify which module to run (default: all)"
+    )
+    parser.add_argument(
+        "--query",
+        type=str,
+        default=None,
+        help="Query string for RAG module (when --module rag is selected)"
+    )
+    args = parser.parse_args()
 
-    print("=" * 65)
-    print("      WATER DEMAND FORECASTING (24h / 7d) - TOR COMPLIANT")
-    print("=" * 65)
+    print("=" * 70)
+    print("      WATER IOT MACHINE LEARNING & RAG MASTER PIPELINE")
+    print("=" * 70)
 
-    for dma_code in ZONES:
-        print(f"\n>>> Processing Zone: {dma_code}")
-        forecaster = WaterDemandForecaster(dma_code=dma_code)
-        
-        # 1. Train Model
-        metrics = forecaster.train(df_raw)
-        model_summaries[dma_code] = metrics
-        forecaster.save_model(model_dir)
+    if args.module in ["all", "demand"]:
+        print("\n[Stage 1/4] Running Water Demand Forecasting (24h / 7d)...")
+        run_demand_forecast()
 
-        # 2. Generate 7-day (168 hours) Multi-step Forecast with 80% CI
-        forecast_168h = forecaster.forecast_multistep(df_raw, horizon_hours=168)
+    if args.module in ["all", "pump"]:
+        print("\n[Stage 2/4] Running Pump Health Score & PTTF Assessment...")
+        run_pump_health()
 
-        # 3. แยก 24 ชั่วโมงแรกสำหรับควบคุมการสูบน้ำ Peak/Off-Peak
-        forecast_24h = forecast_168h[:24]
+    if args.module in ["all", "mnf"]:
+        print("\n[Stage 3/4] Running MNF Leak & Burst Anomaly Detection...")
+        run_mnf_anomaly()
 
-        all_24h_forecasts.extend(forecast_24h)
-        all_7d_forecasts.extend(forecast_168h)
+    if args.module in ["rag"]:
+        print("\n[Stage 4/4] Running RAG Knowledge Indexing & Copilot Query...")
+        run_rag_pipeline(args.query)
 
-    # บันทึกผลลัพธ์ลง JSON Files
-    out_24h_path = os.path.join(data_dir, "demand_forecast_24h.json")
-    out_7d_path = os.path.join(data_dir, "demand_forecast_7d.json")
-    out_summary_path = os.path.join(data_dir, "model_accuracy_summary.json")
-
-    with open(out_24h_path, "w", encoding="utf-8") as f:
-        json.dump(all_24h_forecasts, f, ensure_ascii=False, indent=2)
-
-    with open(out_7d_path, "w", encoding="utf-8") as f:
-        json.dump(all_7d_forecasts, f, ensure_ascii=False, indent=2)
-
-    with open(out_summary_path, "w", encoding="utf-8") as f:
-        json.dump(model_summaries, f, ensure_ascii=False, indent=2)
-
-    print("\n" + "=" * 65)
-    print("                    EVALUATION SUMMARY")
-    print("=" * 65)
-    for zone, met in model_summaries.items():
-        status = "PASSED" if met["tor_standard_met"] else "FAILED"
-        print(f"[{zone}] Accuracy: {met['accuracy_percent']}% | R2: {met['r2_score']} | Status: {status}")
-
-    print("\n[Pipeline] Forecast artifacts created successfully:")
-    print(f"  - 24h Forecast: {out_24h_path} ({len(all_24h_forecasts)} hourly records)")
-    print(f"  - 7d Forecast:  {out_7d_path} ({len(all_7d_forecasts)} hourly records)")
-    print(f"  - Accuracy:    {out_summary_path}")
-
-    return all_24h_forecasts, all_7d_forecasts, model_summaries
+    print("\n" + "=" * 70)
+    print("  REQUESTED MODULES EXECUTED AND ARTIFACTS PERSISTED")
+    print("=" * 70)
 
 if __name__ == "__main__":
-    run_demand_forecasting_pipeline()
+    main()

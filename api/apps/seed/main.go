@@ -25,6 +25,8 @@ func main() {
 		&entities.TDemandForecast{},
 		&entities.TPumpAsset{},
 		&entities.TPumpHealthScore{},
+		&entities.TMNFRecord{},
+		&entities.TMNFAlert{},
 	); err != nil {
 		log.Fatalf("[Seeder CLI] AutoMigrate failed: %v", err)
 	}

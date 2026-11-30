@@ -25,6 +25,13 @@ import (
 	_pumpHttp "api/modules/pump_health/controller"
 	_pumpRepository "api/modules/pump_health/repository"
 	_pumpUseCase "api/modules/pump_health/usecase"
+
+	_mnfHttp "api/modules/mnf_anomaly/controller"
+	_mnfRepository "api/modules/mnf_anomaly/repository"
+	_mnfUseCase "api/modules/mnf_anomaly/usecase"
+
+	_ragHttp "api/modules/rag/controller"
+	_ragUseCase "api/modules/rag/usecase"
 	"api/pkg/database"
 
 	"github.com/MarceloPetrucio/go-scalar-api-reference"
@@ -113,6 +120,17 @@ func (s *Server) MapHandler() error {
 	pumpRepository := _pumpRepository.NewPumpRepository(s.db)
 	pumpUseCase := _pumpUseCase.NewPumpUseCase(pumpRepository)
 	_pumpHttp.NewPumpController(pumpGroup, pumpUseCase)
+
+	// route: /api/v1/mnf
+	mnfGroup := v1.Group("/mnf")
+	mnfRepository := _mnfRepository.NewMNFRepository(s.db)
+	mnfUseCase := _mnfUseCase.NewMNFUseCase(mnfRepository)
+	_mnfHttp.NewMNFController(mnfGroup, mnfUseCase)
+
+	// route: /api/v1/rag
+	ragGroup := v1.Group("/rag")
+	ragUseCase := _ragUseCase.NewRAGUseCase()
+	_ragHttp.NewRAGController(ragGroup, ragUseCase)
 
 	// route: /api/v1/sse-water-data
 	sseGroup := v1.Group("/sse-water-data")

@@ -13,6 +13,7 @@
 | **Leakage Incident** | [`leakage_incident/SKILL.md`](./leakage_incident/SKILL.md) | บันทึกและติดตามเหตุการณ์ท่อแตก/รั่ว, ประเมินปริมาณน้ำสูญเสีย, พิกัดจุดเกิดเหตุ และสถานะงานซ่อม | ✅ เสร็จสมบูรณ์ (100%) |
 | **Demand Forecasting** | [`demand_forecast/SKILL.md`](./demand_forecast/SKILL.md) | พยากรณ์ความต้องการใช้น้ำล่วงหน้า 24 ชม. และ 7 วัน, 80% CI, แนะนำการเดินปั๊ม Peak/Off-Peak และประเมินความแม่นยำ ($\ge 85\%$) | ✅ เสร็จสมบูรณ์ (100%) |
 | **Pump Health & PTTF** | [`pump_health_pttf/SKILL.md`](./pump_health_pttf/SKILL.md) | ดัชนีสุขภาพเครื่องสูบน้ำ (Health Score 0–100%), เวลาคาดการณ์ก่อนชำรุด (PTTF), วิเคราะห์ความเสื่อมสภาพตาม ISO 10816-3 | ✅ เสร็จสมบูรณ์ (100%) |
+| **MNF Leak & Burst Anomaly** | [`mnf_anomaly_detection/SKILL.md`](./mnf_anomaly_detection/SKILL.md) | ตรวจจับน้ำรั่วไหลใต้ดินและท่อแตกฉับพลันด้วยวิธี Minimum Night Flow (02:00-04:00 น.) ร่วมกับ ML Anomaly Detection | ✅ เสร็จสมบูรณ์ (100%) |
 
 ---
 
@@ -29,6 +30,10 @@
    • MNF Leak & Burst Anomaly Detection
 4. RAG TIER (Vector DB + Local Thai LLM)
    คู่มือ SOP, กฎเกณฑ์, สรุปสถานการณ์รายวัน, Chatbot ผู้ช่วย กปภ.
-5. PRESENTATION TIER (Single Pane of Glass)
-   Interactive Map, SCADA Canvas 2D, Real-time Charts, Executive Cards
+5. PRESENTATION TIER (Single Pane of Glass - `pwa-app/`)
+   Vite + React 18 (TS) + Tailwind CSS + TanStack Query
+   • Interactive Map (MapLibre GL)
+   • SCADA Canvas 2D (React-Konva Zoom ไม่แตก)
+   • Real-time Telemetry & Charts (Recharts + SSE)
+   • Executive Cards & AI Insights
 ```

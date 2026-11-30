@@ -537,6 +537,72 @@ paths:
       summary: Update Leakage Incident By ID
       tags:
       - Leakage Incident
+  /api/v1/mnf/alerts:
+    get:
+      description: ดึงรายการแจ้งเตือนเหตุผิดปกติน้ำรั่วใต้ดินและท่อแตกฉับพลันที่ตรวจพบจาก
+        Minimum Night Flow (02:00-04:00 น.)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get Active MNF Leak & Burst Alerts
+      tags:
+      - MNFAnomaly
+  /api/v1/mnf/summary:
+    get:
+      description: ดึงสถิติสรุปภาพรวมการตรวจจับน้ำรั่ว/ท่อแตก และอัตราการสูญเสียน้ำรวมทั้งระบบ
+        สำหรับ Executive Dashboard
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get MNF Fleet Anomaly & Loss Summary
+      tags:
+      - MNFAnomaly
+  /api/v1/mnf/zone/{dma_code}:
+    get:
+      description: ดึงข้อมูลการวิเคราะห์ Minimum Night Flow (MNF), Baseline, อัตราน้ำสูญเสียจากการรั่วไหล
+        ($m^3/h$) และแรงดันกลางคืนเจาะจงโซน DMA
+      parameters:
+      - description: รหัสโซน DMA เช่น DMA-SK-02, DMA-KN-01, DMA-BKK-01
+        in: path
+        name: dma_code
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get Zone MNF Details & Leakage Estimation
+      tags:
+      - MNFAnomaly
   /api/v1/pipe-asset:
     get:
       description: ดึงรายการสินทรัพย์ท่อประปา (Pipe Assets) พร้อมรองรับ Pagination
